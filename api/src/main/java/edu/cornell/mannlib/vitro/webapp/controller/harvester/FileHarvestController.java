@@ -297,8 +297,10 @@ public class FileHarvestController extends FreemarkerHttpServlet {
         throws IOException, ServletException {
 
         ObjectNode json = generateJson(false);
+        VitroRequest vreq = null;
+        Map<String, List<FileItem>> fileStreams = null;
         try {
-            VitroRequest vreq = new VitroRequest(request);
+            vreq = new VitroRequest(request);
 
             //check that the parsing was successful
             if(vreq.hasFileSizeException()) {
@@ -335,7 +337,7 @@ public class FileHarvestController extends FreemarkerHttpServlet {
             FileHarvestJob job = getJob(vreq, jobParameter);
 
             //get the files out of the parsed request (there should only be one)
-            Map<String, List<FileItem>> fileStreams = vreq.getFiles();
+            fileStreams = vreq.getFiles();
             if(fileStreams.get(PARAMETER_UPLOADED_FILE) != null && fileStreams.get(PARAMETER_UPLOADED_FILE).size() > 0) {
 
                 //get the individual file data from the request
@@ -384,6 +386,24 @@ public class FileHarvestController extends FreemarkerHttpServlet {
         } catch(Exception e) {
             log.error(e, e);
             json = generateJson(true);
+        }
+        finally {
+            if(vreq != null) {
+                if (fileStreams != null) {
+                    for (List<FileItem> items : fileStreams.values()) {
+                        if (items == null) continue;
+                        for (FileItem item : items) {
+                            if (item == null) continue;
+                            try {
+                                item.delete();
+                                log.info("Deleted leftover item from the request " + item.getName());
+                            } catch (RuntimeException cleanupFailure) {
+                                log.warn("Could not delete leftover item " + item.getName(), cleanupFailure);
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         //write the prepared response
