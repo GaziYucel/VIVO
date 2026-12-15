@@ -27,7 +27,7 @@ RUN set -e; \
     case "$SRC_TAG" in \
       main|rel-*-maint) \
         git clone --depth 1 --branch "$VITRO_TAG" https://github.com/vivo-project/Vitro.git /build/Vitro; \
-        git clone --depth 1 --branch "$SRC_TAG" https://github.com/GaziYucel/VIVO.git /build/VIVO ;; \
+        git clone --depth 1 --branch "$SRC_TAG" https://github.com/vivo-project/VIVO.git /build/VIVO ;; \
       vivo-1.1*) \
         curl -sfL "https://api.github.com/repos/vivo-project/Vitro/tarball/$VITRO_TAG" | tar -xz --strip-components=1 -C /build/Vitro; \
         curl -sfL "https://api.github.com/repos/vivo-project/VIVO/tarball/$SRC_TAG" | tar -xz --strip-components=1 -C /build/VIVO ;; \
