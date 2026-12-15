@@ -28,6 +28,7 @@ services:
       args:
         - TDB_FILE_MODE=${VIVO_TDB_FILE_MODE}
         - VIVO_HOME=${VIVO_CONTAINER_VIVO_HOME}
+        - SRC_TAG=${SRC_TAG}
     env_file:
       - .env
     environment:
