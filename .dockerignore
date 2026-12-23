@@ -1,0 +1,6 @@
+.git
+.env
+**/target
+vivo-home
+vivo-cores
+solr-cores
